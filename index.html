@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>財富密碼解盤包</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Huninn&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* 日系繪本：和紙白底、墨灰 3px 粗框、大圓角、四色平塗。單欄，一張張卡片像翻繪本。 */
+  --paper:#FFFCF6;     /* 底色：和紙白 */
+  --ink:#3E3A39;       /* 線框與文字：墨灰 */
+  --muted:#6f6866;     /* 次要文字 */
+  --coral:#F2A497;     /* 珊瑚粉 */
+  --yellow:#F6D27A;    /* 山吹黃 */
+  --mizu:#A8D3E6;      /* 水色 */
+  --take:#B9DAA5;      /* 若竹綠 */
+  --line:3px solid var(--ink);
+  --r:26px;
+  --shadow:5px 5px 0 var(--ink);
+  --font:"Huninn","jf-openhuninn","PingFang TC","Microsoft JhengHei",sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font);font-weight:400;font-size:17px;line-height:1.9;letter-spacing:.03em;font-synthesis:none}
+a{color:var(--ink);text-decoration-color:var(--coral);text-decoration-thickness:3px;text-underline-offset:4px}
+.wrap{max-width:720px;margin:0 auto;padding:0 18px}
+section{padding:34px 0}
+h1,h2,h3{font-family:var(--font);font-weight:400;text-wrap:balance;line-height:1.45;margin:0}
+h2{font-size:27px}
+h3{font-size:19px}
+p{margin:0}
+.stack{display:flex;flex-direction:column;gap:18px}
+.muted{color:var(--muted)}
+.eyebrow{align-self:flex-start;font-size:14px;letter-spacing:.12em;background:var(--mizu);border:var(--line);border-radius:999px;padding:2px 14px;line-height:1.7}
+section:nth-of-type(2n) .eyebrow{background:var(--take)}
+section:nth-of-type(3n) .eyebrow{background:var(--coral)}
+.card{background:#fff;border:var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
+
+/* Hero */
+.hero{margin-top:32px;background:var(--yellow);border:var(--line);border-radius:36px;box-shadow:var(--shadow);padding:36px 30px 32px;display:grid;grid-template-columns:1fr auto;gap:20px;align-items:start;position:relative;overflow:hidden}
+.hero .eyebrow{background:var(--paper)}
+.hero h1{font-size:38px}
+.hero h1 em{font-style:normal;background:var(--paper);border:var(--line);border-radius:14px;padding:0 10px;display:inline-block;line-height:1.35}
+.hero-q{font-size:22px}
+.hero .muted{color:var(--ink)}
+.seal{width:96px;height:96px;border:var(--line);border-radius:50%;background:var(--coral);display:grid;place-items:center;font-size:46px;line-height:1;position:relative;z-index:1}
+.seal::after{content:"";position:absolute;inset:9px;border:2.5px dashed var(--ink);border-radius:50%}
+.hero::before,.hero::after{content:"";position:absolute;border:var(--line);border-radius:50%}
+.hero::before{width:120px;height:120px;background:var(--mizu);right:-40px;bottom:-46px}
+.hero::after{width:44px;height:44px;background:var(--take);right:92px;bottom:-16px}
+
+/* Placeholder notes */
+.todo{border:3px dashed var(--ink);border-radius:var(--r);padding:18px 22px;color:var(--muted);font-size:15px;background:var(--paper)}
+.todo b{color:var(--ink);font-weight:400;background:var(--yellow);border-radius:6px;padding:0 6px}
+
+/* Story */
+.story{background:#fff;border:var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:24px 26px;display:flex;flex-direction:column;gap:14px}
+.story h3{align-self:flex-start;background:var(--coral);border:var(--line);border-radius:999px;padding:0 16px;font-size:17px;line-height:1.8}
+.story mark{background:var(--yellow);color:var(--ink);border-radius:6px;padding:0 4px}
+
+.story-end{background:var(--paper);border:2px dashed var(--ink);border-radius:18px;padding:14px 18px}
+.sample{align-self:flex-start;font-style:normal;font-size:12px;background:var(--yellow);border:2px solid var(--ink);border-radius:999px;padding:0 10px;line-height:1.7;color:var(--ink)}
+.quote span{color:var(--ink)}
+.refund{font-size:13px;line-height:1.7;color:var(--muted);text-align:center;margin-top:-6px}
+
+.hero-btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px;position:relative;z-index:1}
+.btn-buy,.btn-ghost{display:inline-block;text-decoration:none;color:var(--ink);border:var(--line);border-radius:999px;padding:10px 22px;font-size:17px;transition:transform .12s,box-shadow .12s}
+.btn-buy{background:var(--coral);box-shadow:4px 4px 0 var(--ink)}
+.btn-buy:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+.btn-ghost{background:var(--paper)}
+.btn-buy:focus-visible,.btn-ghost:focus-visible{outline:3px solid var(--mizu);outline-offset:3px}
+.cta.cta-buy{background:var(--yellow);color:var(--ink);font-size:20px;padding:13px 44px;align-self:center;display:inline-block;box-shadow:5px 5px 0 var(--ink)}
+.cta.cta-buy:hover{transform:translate(2px,2px);box-shadow:3px 3px 0 var(--ink)}
+.cta-buy b{font-weight:400;background:var(--yellow);color:var(--ink);border-radius:999px;padding:0 10px;margin-left:8px;font-size:16px}
+.cta.cta-line{background:#C0D9AA;color:var(--ink);font-size:16px;padding:11px;box-shadow:3px 3px 0 var(--ink)}
+.cta.cta-line:hover{background:#b2cf99;transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.buy-note{font-size:15px;background:var(--paper);border:2px dashed var(--ink);border-radius:16px;padding:10px 14px}
+
+.extras{display:flex;flex-direction:column;gap:14px;margin-top:10px}
+.extras-title{margin-top:18px;display:flex;align-items:center;gap:10px}
+.lock-ico{width:46px;height:46px;flex:none;transform:rotate(-8deg)}
+@media (prefers-reduced-motion:no-preference){.extras-title:hover .lock-ico{transform:rotate(6deg);transition:transform .2s}}
+.extras-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.extra{border:var(--line);border-radius:var(--r);padding:20px;display:flex;flex-direction:column;gap:8px}
+.extra p{font-size:15px}
+.extra h3{font-weight:700;font-synthesis:weight;font-size:20px}
+.tag{align-self:flex-start;font-style:normal;font-size:12px;background:#fff;border:2px solid var(--ink);border-radius:999px;padding:0 10px;line-height:1.7}
+
+/* Table */
+.ledger{overflow-x:auto;border:var(--line);border-radius:var(--r);background:#fff;box-shadow:var(--shadow)}
+table{width:100%;border-collapse:collapse;font-size:15px;min-width:500px}
+th,td{text-align:left;padding:13px 16px;vertical-align:top}
+thead th{background:var(--mizu);border-bottom:var(--line);font-weight:400;white-space:nowrap}
+tbody tr+tr td{border-top:2px dashed #cfc8c4}
+td:first-child{white-space:nowrap}
+tbody tr:nth-child(1) td:first-child span,tbody tr:nth-child(2) td:first-child span{display:inline-block}
+
+/* Calculator */
+.calc{background:var(--take);border:var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:20px 22px;display:flex;flex-direction:column;gap:12px}
+.calc-row{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+.calc input{font:inherit;font-size:16px;background:#fff;color:var(--ink);border:var(--line);border-radius:14px;padding:8px 12px}
+.calc input:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.calc-out{display:flex;align-items:center;gap:14px;flex:1;min-width:220px}
+.calc-num{width:68px;height:68px;flex:none;border:var(--line);border-radius:50%;background:var(--yellow);display:grid;place-items:center;font-size:36px;line-height:1;font-variant-numeric:tabular-nums}
+.calc .muted{color:var(--ink)}
+#lp-detail{font-size:14px;font-variant-numeric:tabular-nums}
+
+/* Steps */
+.steps{display:grid;gap:14px}
+.step{display:grid;grid-template-columns:52px 1fr;gap:14px;align-items:start;background:#fff;border:var(--line);border-radius:var(--r);padding:18px 20px}
+.step-n{width:46px;height:46px;border:var(--line);border-radius:50%;display:grid;place-items:center;font-size:22px;line-height:1;background:var(--coral)}
+.step:nth-child(2) .step-n{background:var(--yellow)}
+.step:nth-child(3) .step-n{background:var(--mizu)}
+
+/* Prompt */
+.prompt{background:#fff;border:var(--line);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow)}
+.prompt-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px 10px 20px;border-bottom:var(--line);background:var(--take);font-size:15px}
+.prompt pre{margin:0;padding:20px 22px;white-space:pre-wrap;font-family:var(--font);font-size:15px;line-height:1.9;color:var(--ink)}
+button{font:inherit;cursor:pointer}
+.btn-copy{background:var(--coral);color:var(--ink);border:var(--line);border-radius:999px;padding:3px 18px;font-size:15px;box-shadow:3px 3px 0 var(--ink);transition:transform .12s,box-shadow .12s}
+.btn-copy:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
+.btn-copy:focus-visible,.cta:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--mizu);outline-offset:3px}
+
+/* Chapters */
+.chapters{display:grid;gap:14px}
+.ch{display:grid;grid-template-columns:52px 1fr;gap:14px;padding:18px 20px;background:#fff;border:var(--line);border-radius:var(--r)}
+.ch-n{width:46px;height:46px;border:var(--line);border-radius:50%;display:grid;place-items:center;font-size:18px;line-height:1;background:var(--coral)}
+.ch:nth-child(4n+2) .ch-n{background:var(--yellow)}
+.ch:nth-child(4n+3) .ch-n{background:var(--mizu)}
+.ch:nth-child(4n+4) .ch-n{background:var(--take)}
+.ch p{color:var(--muted);font-size:15px;margin-top:4px}
+.locked{display:flex;flex-direction:column;gap:8px;margin-top:12px;font-size:15px}
+.locked span{display:flex;gap:10px;align-items:flex-start;background:var(--paper);border:2px solid var(--ink);border-radius:14px;padding:6px 12px}
+.locked span::before{content:"";flex:none;width:12px;height:12px;margin-top:9px;border:2px solid var(--ink);border-radius:50%;background:var(--yellow)}
+
+/* Testimonials */
+.quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
+.quote{border:3px solid var(--ink);border-radius:var(--r);padding:18px;font-size:15px;color:var(--muted);display:flex;flex-direction:column;gap:10px;background:#fff}
+.quote small{color:var(--ink);font-size:13px}
+
+/* Price */
+.price-card{background:var(--mizu);border:var(--line);border-radius:36px;box-shadow:var(--shadow);padding:30px 26px;display:flex;flex-direction:column;gap:18px}
+.price{font-size:54px;line-height:1;font-variant-numeric:tabular-nums;display:flex;flex-wrap:wrap;align-items:baseline;gap:10px}
+.price small{font-size:17px}
+.incl{display:flex;flex-wrap:wrap;gap:8px}
+.incl span{background:#fff;border:2px solid var(--ink);border-radius:999px;padding:2px 12px;font-size:14px}
+.price-card .muted{color:var(--ink)}
+.cta{display:block;text-align:center;background:var(--coral);color:var(--ink);text-decoration:none;border:var(--line);border-radius:999px;padding:14px;font-size:18px;box-shadow:var(--shadow);transition:transform .12s,box-shadow .12s}
+.cta:hover{transform:translate(2px,2px);box-shadow:3px 3px 0 var(--ink)}
+
+/* FAQ */
+.faq{display:grid;gap:12px}
+details{background:#fff;border:var(--line);border-radius:22px;padding:12px 20px}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";flex:none;width:28px;height:28px;border:2.5px solid var(--ink);border-radius:50%;display:grid;place-items:center;line-height:1;background:var(--yellow)}
+details[open] summary::after{content:"−";background:var(--take)}
+details p{color:var(--muted);font-size:15px;margin-top:10px}
+
+footer{margin:24px 0 48px;padding:22px 24px;border:var(--line);border-radius:var(--r);background:var(--take);font-size:14px;display:flex;flex-direction:column;gap:4px}
+
+@media (max-width:520px){
+  body{font-size:16px}
+  .hero{grid-template-columns:1fr;padding:28px 22px}
+  .hero h1{font-size:30px}
+  .seal{width:72px;height:72px;font-size:34px;order:-1}
+  h2{font-size:23px}
+  .price{font-size:44px}
+  .step,.ch{grid-template-columns:44px 1fr;padding:16px}
+  .step-n,.ch-n{width:40px;height:40px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+</head>
+<body>
+<main class="wrap">
+
+  <header class="hero">
+    <div class="stack">
+      <p class="eyebrow">解鎖你的專屬財富密碼</p>
+      <h1>你天生具備哪種<em>吸金體質</em>？</h1>
+      <div class="hero-q">
+        <span>一次完整告訴你，你天生就適合賺哪一種錢</span>
+      </div>
+      <p class="muted">用你的人類圖和生命靈數，加上 ChatGPT 和我的指令資料庫，在 2027 年來臨之前，看懂你最適合的收入模型和賺錢方法。</p>
+    </div>
+    <div class="seal" aria-hidden="true">財</div>
+  </header>
+
+  <section class="stack">
+    <p class="eyebrow">在開始之前</p>
+    <h2>為什麼同樣付出時間努力，有人賺得很輕鬆，有人卻一直很累？</h2>
+    <div class="story">
+      <h3>我的故事</h3>
+      <p>我也曾是一個普通上班族，月收三萬多，在電商做數位行銷。常常為了專案加班，高壓、低薪、看不到未來，壓力大到有時候生理期兩個月都沒來，卻又不知道自己還能做些什麼去改變。</p>
+      <p>我很努力，下班之後持續進修，學習專案管理、AI 等各種工作技巧，希望可以拚升遷，卻在努力了半年之後被主管狠狠打臉。</p>
+      <p>後來我開始接觸人類圖等知識，了解到我其實很適合銷售自己喜歡的東西：敢於衝第一、有商業頭腦，善於多元整合，也擅長幫助他人辨識自我價值。</p>
+      <p>於是，我開始嘗試做自媒體，花了兩年左右的時間，慢慢開始收到合作邀請。在最好的時候，我靠業配、團購、電子商品做到<mark>月收七萬以上</mark>，合作過<mark>近 200 個國內外品牌</mark>。再後來，我決定裸辭創業，開了一間職涯工作室，<mark>第一年就年收破百萬</mark>。</p>
+      <p>以前我一直覺得，只要努力聽老闆的、提升工作能力，總有機會去到我想去的位子。但我後來發現，命運是掌握在自己手中的，不應該受限於他人。當我按照人類圖指引的方向去走，不但省力很多，工作和生活也都順流而上，很累的感覺一點一點消失了，每天都很興奮、很雀躍，增加收入的速度也變快了。</p>
+      <p class="story-end">這個指引真的就像我的人生羅盤，帶領我去探索內心真正想要、真正適合的是什麼，不受外界影響。每一個人真的都有自己適合的定位跟方向，當你走對路，就不會常常卡住。我希望你也可以在 2027 年到來之前，找到自己的方向，順流而活。</p>
+    </div>
+  </section>
+
+  <section class="stack">
+    <p class="eyebrow">兩個系統，各自說了錢的什麼</p>
+    <h2>不用懂命理，你只要知道去哪裡看</h2>
+    <p class="muted">人類圖看你「怎麼賺」才不會累，生命靈數看你「靠什麼」賺。兩個疊在一起看，才會準。</p>
+    <div class="ledger">
+      <table>
+        <thead><tr><th>系統</th><th>跟錢有關的部分</th><th>怎麼查</th></tr></thead>
+        <tbody>
+          <tr><td>人類圖</td><td>類型與策略、內在權威、人生角色、通道天賦、閘門天賦</td><td><a href="https://humandesignasia.org">humandesignasia.org</a></td></tr>
+          <tr><td>生命靈數</td><td>主命數（天生的賺錢天賦）、生日數、2027 流年數</td><td>用下面的小工具算</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="calc" id="calc">
+      <label for="dob">輸入你的出生年月日，算出主命數</label>
+      <div class="calc-row">
+        <input type="date" id="dob" value="1993-08-26" min="1900-01-01" max="2026-12-31">
+        <div class="calc-out" aria-live="polite">
+          <span class="calc-num" id="lp-num">2</span>
+          <span class="muted" id="lp-detail">1+9+9+3+0+8+2+6 = 38 → 3+8 = 11 → 1+1 = 2</span>
+        </div>
+      </div>
+      <p class="muted" style="font-size:14px">把出生年月日的每個數字相加，加到剩一位數，就是你的主命數。</p>
+    </div>
+  </section>
+
+  <section class="stack">
+    <p class="eyebrow" id="free">免費版</p>
+    <h2>先初步看看你的財富設定</h2>
+
+    <div class="steps">
+      <div class="step"><span class="step-n">1</span><div><h3>查好人類圖並截圖</h3><p class="muted">到 humandesignasia.org 輸入出生年月日、時間和地點，截圖要看得到類型、策略、內在權威和人生角色。</p></div></div>
+      <div class="step"><span class="step-n">2</span><div><h3>算出你的生命靈數</h3><p class="muted">用上面的小工具，直接計算出你的主命數。</p></div></div>
+      <div class="step"><span class="step-n">3</span><div><h3>打開 ChatGPT，上傳截圖並貼上以下指令</h3><p class="muted">把指令裡的生日和生命靈數填好，連同人類圖截圖一起送出。免費版 ChatGPT 就可以用。</p></div></div>
+    </div>
+
+    <div class="prompt">
+      <div class="prompt-head"><span>免費版指令・財富基礎解盤</span><button class="btn-copy" id="copy-free" type="button">複製</button></div>
+<pre id="free-prompt">你是一位同時精通人類圖和生命靈數的財富分析師。請根據我提供的資料，用繁體中文幫我做一份「財富設定」初步分析。
+
+【我的資料】
+・出生年月日：____ 年 __ 月 __ 日
+・出生時間：__ 點 __ 分（不確定請寫「大約」）
+・生命靈數主命數：__（計算過程：________）
+・人類圖：請看我上傳的截圖
+・我目前的工作狀況：________（例如：上班族、接案中、想開始副業）
+
+【開始之前】
+請先列出你從截圖讀到的人類圖資料（類型、策略、內在權威、人生角色），並驗算一次我的主命數。如果有讀不清楚，或算出來跟我寫的不一樣，請先告訴我。
+
+【請回答以下三個問題】
+① 我天生具備哪種吸金體質？
+錢最容易因為什麼來到我身邊？是靠專業、人脈、創意、帶領別人，還是其他特質？請從人類圖的類型、策略、內在權威，以及我的主命數交叉分析，並說明你的依據。
+
+② 我天生適合賺哪一種錢？
+請從「上班領薪、接案、創業、賣產品、做內容、投資」中，挑出最符合我天生設計的前兩名，說明為什麼適合我，以及我做這類工作時最需要注意的一件事。
+
+③ 我最容易在哪裡漏財？
+請誠實說，不要只說好聽的。我漏財通常發生在什麼情境？再給我一個馬上就能做的預防方法。
+
+【回答方式】
+・用「你」稱呼我，語氣像一個很懂我、也敢說真話的老朋友
+・少用術語，用到的時候順便解釋
+・每一題先給一句重點結論，再展開說明
+・最後用一句話，總結我的財富設定</pre>
+    </div>
+    <p><a href="https://chat.openai.com">→ 開啟 ChatGPT</a></p>
+  </section>
+
+  <section class="stack">
+    <p class="eyebrow">完整版內容預覽</p>
+    <h2>免費版告訴你方向，完整版把你的錢從頭算清楚</h2>
+
+    <div class="chapters">
+      <div class="ch"><span class="ch-n">1</span><div><h3>你的吸金體質</h3><p>你對錢的本能反應是什麼？錢最容易從哪個方向流向你？</p></div></div>
+      <div class="ch"><span class="ch-n">2</span><div><h3>你天生適合的賺錢模式</h3><p>上班、自由接案、創業、投資理財、被動收入、AI 副業，哪一種組合最適合你？如果要接案，你適合做哪一種？如果要創業，你比較適合哪一種創業形式？如果用 AI 打造副業，你先從哪一個開始比較適合？</p></div></div>
+      <div class="ch"><span class="ch-n">3</span><div><h3>最適合你的產業和領域</h3><p>適合你投入的產業、工作角色，還有職場上會帶你賺錢的是哪一種人。</p></div></div>
+      <div class="ch"><span class="ch-n">4</span><div><h3>你的漏財地雷清單</h3><p>花錢、借錢、投資、合夥、人情，你最容易因為什麼情況而流失財富，應該如何留住你的錢。</p></div></div>
+      <div class="ch"><span class="ch-n">5</span><div><h3>2027 整體財運分析</h3><p>用你的 2027 流年數，看出這一年該衝收入還是守住，以及哪些月份要特別小心。</p></div></div>
+      <div class="ch"><span class="ch-n">6</span><div>
+        <h3>讓 AI 說到你起雞皮疙瘩的追問技巧</h3>
+        <p>六種精準問法，可以依照你自己的狀況改寫。</p>
+        <div class="locked">
+          <span>我要如何顯化我的財富吸引力，可以更輕鬆地賺錢？</span>
+          <span>身為一個創業者、接案者，我到底該怎麼定價，才不會一直賣太便宜？</span>
+          <span>我想做副業，哪一個方向最適合我？</span>
+          <span>如果有合夥或投資機會，適合我的命盤嗎？</span>
+          <span>我是不是有什麼金錢的限制性信念，一直卡住我的收入？</span>
+          <span>我要怎麼樣才可以讓更多金錢流向我，並待在我的身邊，持續用金錢累積更多財富？</span>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="extras">
+      <h2 class="extras-title"><svg class="lock-ico" viewBox="0 0 48 48" aria-hidden="true"><path d="M15 21V14a9 9 0 0 1 17.6-2.6" fill="none" stroke="#3E3A39" stroke-width="3.5" stroke-linecap="round"/><rect x="8" y="21" width="32" height="22" rx="8" fill="#F6D27A" stroke="#3E3A39" stroke-width="3"/><circle cx="24" cy="30.5" r="3" fill="#3E3A39"/><path d="M24 33v4" stroke="#3E3A39" stroke-width="3" stroke-linecap="round"/><circle cx="14.5" cy="36.5" r="2.2" fill="#F2A497"/><circle cx="33.5" cy="36.5" r="2.2" fill="#F2A497"/></svg>為什麼你值得付費解鎖完整版</h2>
+      <div class="extras-grid">
+        <div class="extra" style="background:var(--yellow)"><h3>專業解讀數據</h3><p>涵蓋 5 種類型、7 種內在權威、12 種人生角色、36 條通道和 64 個閘門的財富與職涯解讀。AI 會以它為依據幫你解盤，而不是給你網路上千篇一律的答案。</p></div>
+        <div class="extra" style="background:var(--mizu)"><h3>AI 副業資料庫</h3><p>依照你的天生設計，對照最適合你的 AI 副業方向，告訴你該先從哪一個開始、第一個月怎麼起步。</p></div>
+        <div class="extra" style="background:var(--take)"><h3>90 天行動地圖</h3><p>把所有分析整理成三個階段，每個階段都有具體可執行的行動，讀完就知道明天開始要做什麼。</p></div>
+      </div>
+    </div>
+    <a class="btn-buy js-buy" href="#buy" style="align-self:center">解鎖完整版 NT$ 888 →</a>
+  </section>
+
+  <section class="stack">
+    <p class="eyebrow">用過的人怎麼說</p>
+    <h2>使用者回饋</h2>
+    <div class="quotes">
+      <div class="quote"><i class="sample">回饋 1</i><span>網路上面教的副業方式很多，我根本不知道哪一個適合自己，困擾了幾個月，存了一堆資料和影片但都沒開始做。幸好做了分析，我終於有初步頭緒。</span><small>25 歲・顯示生產者・主命數 6</small></div>
+      <div class="quote"><i class="sample">回饋 2</i><span>這個也太有幫助，完全不廢話還講到我心坎裡，我已經把整個結果複製到手機筆記本，迷茫的時候就拿出來重看一遍。</span><small>29 歲・生產者・主命數 3</small></div>
+      <div class="quote"><i class="sample">回饋 3</i><span>看到「你適合靠對方回應去賺錢」那段我直接傻住，難怪我每次硬著頭皮去推銷都很卡 😳</span><small>30 歲・投射者・主命數 5</small></div>
+    </div>
+  </section>
+
+  <section class="stack" id="buy">
+    <p class="eyebrow">完整版</p>
+    <h2>一生一次的解讀，讀懂你這輩子的賺錢方式</h2>
+    <div class="price-card">
+      <div class="price">NT$ 888<small>（一次購買・可重複使用）</small></div>
+      <div class="incl">
+        <span>60 頁獨家解析資料庫</span><span>AI 副業資料庫</span><span>吸金體質</span><span>賺錢模式</span><span>適合的產業</span><span>漏財地雷</span><span>2027 財運分析</span><span>6 種追問技巧</span><span>90 天行動地圖</span>
+      </div>
+      <a class="cta cta-buy js-buy" id="buy-btn" href="#buy">立即解鎖 →</a>
+      <p class="buy-note" id="buy-note" hidden>線上付款即將開放！現在可以先加入官方 LINE，私訊「購買」就能預約購買。</p>
+      <p class="muted" style="font-size:15px">付款完成後，請截圖訂單並加入官方 LINE，24 小時內傳送完整版指令包給你。</p>
+      <a class="cta cta-line" href="https://lin.ee/nWCB1Ke">加入官方 LINE 領取 →</a>
+    </div>
+    <p class="refund">購買須知：本商品為數位內容，付款完成後即交付，恕不接受退款。完成付款即表示你已閱讀並同意此條款。</p>
+  </section>
+
+  <section class="stack">
+    <p class="eyebrow">常見問題</p>
+    <h2>購買前你可能想問</h2>
+    <div class="faq">
+      <details><summary>我不懂命理也可以用嗎？</summary><p>可以。你只需要一張人類圖截圖和自己算出的生命靈數，再把設計好的指令貼給 ChatGPT。AI 回答時會順便解釋用到的術語。</p></details>
+      <details><summary>需要付費版的 ChatGPT 嗎？</summary><p>不需要，免費版就能上傳截圖並完成解盤。付費版回答會更長、更細，但不是必要。</p></details>
+      <details><summary>免費版和付費版差在哪裡？</summary><p>免費版只有一段指令、三個問題，讓你先看到自己的吸金體質、適合賺的錢和漏財方向，是一個大方向的輪廓。付費版是一整套完整的解盤流程：先幫你核對資料，再搭配獨家資料庫進行深入分析，包含是否適合創業、適合的創業型態、用 AI 做副業該先做哪一個、漏財地雷清單、2027 每個月的財運分析、六種進階追問，最後還有一份 90 天行動地圖。免費版告訴你「你是誰」，付費版告訴你「接下來怎麼做」。</p></details>
+      <details><summary>用這份指令，跟我自己問 AI 有什麼不同？</summary><p>你自己問 AI「我適合賺什麼錢」，通常只會得到一段很籠統、套在誰身上都說得通的答案。這套指令是我一題一題設計、反覆測試過的：會先讓 AI 核對你的資料，要求它每個結論都說出依據，把人類圖和生命靈數交叉比對，還要它誠實說出你的盲點。更重要的是，完整版附有我整理的 60 頁獨家解析資料庫，涵蓋 5 種類型、7 種內在權威、12 種人生角色、36 條通道和 64 個閘門的財富與職涯解讀。AI 會以這份資料庫為主要依據幫你解盤，這是你自己問 AI 問不出來的。</p></details>
+      <details><summary>買了之後可以重複使用嗎？</summary><p>可以。指令包買了就是你的，你可以隨時重新解盤，也可以幫家人朋友解盤。</p></details>
+      <details><summary>可以照著結果去投資嗎？</summary><p>解盤是幫你認識自己的財富習慣和傾向，不是投資建議。任何投資、借貸或合夥決定，請以你自己的財務狀況為準，必要時諮詢專業的理財顧問。</p></details>
+      <details><summary>購買後可以退款嗎？</summary><p>完整版是數位內容，付款完成後就會交付，因此恕不接受退款。建議你先用免費版試試看，確定適合自己再購買。</p></details>
+      <details><summary>大家覺得結果準嗎？</summary><p>準確度取決於資料是否正確。人類圖需要準確的出生時間，生命靈數只需要出生年月日。資料越完整，AI 交叉比對的依據越多。</p></details>
+    </div>
+  </section>
+
+  <footer>
+    <span>✦ 小森 ・ <a href="https://www.instagram.com/dot_tree__/">@dot_tree__</a></span>
+    <span>客服信箱：<a href="mailto:fuyu.hub@gmail.com">fuyu.hub@gmail.com</a>（購買或使用上有任何問題，都歡迎來信）</span>
+    <span>解析內容僅供自我探索參考，不構成投資或理財建議，你可以把它當作一份人生羅盤參考，幫你找到你的財富定位。</span>
+  </footer>
+</main>
+<script>
+/* ── 金流串接：拿到付款連結後，把網址貼在下面的引號裡就好 ── */
+var PAY_URL = "";
+
+(function(){
+  var note=document.getElementById('buy-note');
+  document.querySelectorAll('.js-buy').forEach(function(a){
+    if(PAY_URL){a.href=PAY_URL;return;}
+    if(a.id==='buy-btn'){
+      a.addEventListener('click',function(e){e.preventDefault();note.hidden=false;});
+    }
+  });
+})();
+(function(){
+  var dob=document.getElementById('dob'),num=document.getElementById('lp-num'),detail=document.getElementById('lp-detail');
+  function sumDigits(s){return s.split('').reduce(function(a,c){return a+(+c);},0);}
+  function calc(){
+    var v=(dob.value||'').replace(/-/g,'');
+    if(v.length!==8){num.textContent='–';detail.textContent='請選擇完整的出生年月日';return;}
+    var parts=[v.split('').join('+')+' = '+sumDigits(v)];
+    var n=sumDigits(v);
+    while(n>9){var s=String(n);n=sumDigits(s);parts.push(s.split('').join('+')+' = '+n);}
+    num.textContent=n;
+    detail.textContent=parts.join(' → ');
+  }
+  dob.addEventListener('input',calc);dob.addEventListener('change',calc);calc();
+})();
+(function(){
+  var btn=document.getElementById('copy-free');
+  var text=document.getElementById('free-prompt').innerText;
+  btn.addEventListener('click',function(){
+    function done(ok){btn.textContent=ok?'已複製 ✓':'請手動選取複製';setTimeout(function(){btn.textContent='複製';},2000);}
+    try{
+      navigator.clipboard.writeText(text).then(function(){done(true);},function(){fallback();});
+    }catch(e){fallback();}
+    function fallback(){
+      try{
+        var r=document.createRange();r.selectNodeContents(document.getElementById('free-prompt'));
+        var s=window.getSelection();s.removeAllRanges();s.addRange(r);
+        done(document.execCommand('copy'));
+      }catch(e){done(false);}
+    }
+  });
+})();
+</script>
+</body>
+</html>
