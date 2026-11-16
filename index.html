@@ -90,6 +90,12 @@ section:nth-of-type(3n) .eyebrow{background:var(--coral)}
 .extra h3{font-weight:700;font-synthesis:weight;font-size:20px}
 .tag{align-self:flex-start;font-style:normal;font-size:12px;background:#fff;border:2px solid var(--ink);border-radius:999px;padding:0 10px;line-height:1.7}
 
+.promo{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.promo-tag{background:var(--coral);border:2px solid var(--ink);border-radius:999px;padding:1px 14px;font-size:15px}
+.promo-count{background:var(--paper);border:2px solid var(--ink);border-radius:999px;padding:1px 14px;font-size:15px;font-variant-numeric:tabular-nums}
+.price-old{font-size:24px;color:var(--muted);text-decoration-thickness:2px;margin-right:4px}
+.promo-note{font-size:14px;margin-top:-8px}
+
 /* Table */
 .ledger{overflow-x:auto;border:var(--line);border-radius:var(--r);background:#fff;box-shadow:var(--shadow)}
 table{width:100%;border-collapse:collapse;font-size:15px;min-width:500px}
@@ -325,7 +331,12 @@ footer{margin:24px 0 48px;padding:22px 24px;border:var(--line);border-radius:var
     <p class="eyebrow">完整版</p>
     <h2>一生一次的解讀，讀懂你這輩子的賺錢方式</h2>
     <div class="price-card">
-      <div class="price">NT$ 888<small>（一次購買・可重複使用）</small></div>
+      <div class="promo">
+        <span class="promo-tag">上市優惠價・限時到 12/31</span>
+        <span class="promo-count" id="promo-count">優惠倒數中</span>
+      </div>
+      <div class="price"><s class="price-old">NT$ 1,688</s>NT$ 888<small>（一次購買・可重複使用）</small></div>
+      <p class="promo-note">2026/12/31 前購買享 NT$ 888，2027/1/1 起調整為 NT$ 1,688。</p>
       <div class="incl">
         <span>60 頁獨家解析資料庫</span><span>AI 副業資料庫</span><span>吸金體質</span><span>賺錢模式</span><span>適合的產業</span><span>漏財地雷</span><span>2027 財運分析</span><span>6 種追問技巧</span><span>90 天行動地圖</span>
       </div>
@@ -345,7 +356,7 @@ footer{margin:24px 0 48px;padding:22px 24px;border:var(--line);border-radius:var
       <details><summary>需要付費版的 ChatGPT 嗎？</summary><p>不需要，免費版就能上傳截圖並完成解盤。付費版回答會更長、更細，但不是必要。</p></details>
       <details><summary>免費版和付費版差在哪裡？</summary><p>免費版只有一段指令、三個問題，讓你先看到自己的吸金體質、適合賺的錢和漏財方向，是一個大方向的輪廓。付費版是一整套完整的解盤流程：先幫你核對資料，再搭配獨家資料庫進行深入分析，包含是否適合創業、適合的創業型態、用 AI 做副業該先做哪一個、漏財地雷清單、2027 每個月的財運分析、六種進階追問，最後還有一份 90 天行動地圖。免費版告訴你「你是誰」，付費版告訴你「接下來怎麼做」。</p></details>
       <details><summary>用這份指令，跟我自己問 AI 有什麼不同？</summary><p>你自己問 AI「我適合賺什麼錢」，通常只會得到一段很籠統、套在誰身上都說得通的答案。這套指令是我一題一題設計、反覆測試過的：會先讓 AI 核對你的資料，要求它每個結論都說出依據，把人類圖和生命靈數交叉比對，還要它誠實說出你的盲點。更重要的是，完整版附有我整理的 60 頁獨家解析資料庫，涵蓋 5 種類型、7 種內在權威、12 種人生角色、36 條通道和 64 個閘門的財富與職涯解讀。AI 會以這份資料庫為主要依據幫你解盤，這是你自己問 AI 問不出來的。</p></details>
-      <details><summary>付款後怎麼拿到完整版？</summary><p>付款完成後，請截圖付款成功畫面，加入官方 LINE 傳給我，我會在 24 小時內把完整版傳給你。收據也會同時寄到你填寫的 Email。如果有任何問題，也可以來信 fuyu.hub@gmail.com。</p></details>
+      <details><summary>付款後怎麼拿到完整版？</summary><p>付款完成後，請截圖付款成功畫面，加入官方 LINE 傳給我，我會在 24 小時內把完整版傳給你。如果有任何問題，也可以來信 fuyu.hub@gmail.com。</p></details>
       <details><summary>買了之後可以重複使用嗎？</summary><p>可以。指令包買了就是你的，你可以隨時重新解盤，也可以幫家人朋友解盤。</p></details>
       <details><summary>可以照著結果去投資嗎？</summary><p>解盤是幫你認識自己的財富習慣和傾向，不是投資建議。任何投資、借貸或合夥決定，請以你自己的財務狀況為準，必要時諮詢專業的理財顧問。</p></details>
       <details><summary>購買後可以退款嗎？</summary><p>完整版是數位內容，付款完成後就會交付，因此恕不接受退款。建議你先用免費版試試看，確定適合自己再購買。</p></details>
@@ -360,6 +371,13 @@ footer{margin:24px 0 48px;padding:22px 24px;border:var(--line);border-radius:var
   </footer>
 </main>
 <script>
+(function(){
+  var el=document.getElementById('promo-count');
+  if(!el) return;
+  var end=new Date('2026-12-31T23:59:59+08:00');
+  var days=Math.ceil((end-new Date())/86400000);
+  el.textContent = days>1 ? ('優惠倒數 '+days+' 天') : (days===1 ? '優惠最後 1 天' : '優惠已結束');
+})();
 /* ── 金流串接：拿到付款連結後，把網址貼在下面的引號裡就好 ── */
 var PAY_URL = "https://buy.stripe.com/00waEX98Hb3Rguq1KRe7m00";
 
