@@ -342,7 +342,7 @@ footer{margin:24px 0 48px;padding:22px 24px;border:var(--line);border-radius:var
       </div>
       <a class="cta cta-buy js-buy" id="buy-btn" href="#buy">立即解鎖 →</a>
       <p class="buy-note" id="buy-note" hidden>線上付款即將開放！現在可以先加入官方 LINE，私訊「購買」就能預約購買。</p>
-      <p class="muted" style="font-size:15px">付款完成後，請截圖付款成功畫面，加入官方 LINE 傳給我，24 小時內傳送完整版給你。支援信用卡、Apple Pay、Google Pay。</p>
+      <p class="muted" style="font-size:15px">付款完成後，請截圖付款成功畫面，加入官方 LINE 傳給我，24 小時內傳送完整版給你。可使用 PayPal 帳戶或信用卡付款。</p>
       <a class="cta cta-line" href="https://lin.ee/nWCB1Ke">付款後加入官方 LINE 領取 →</a>
     </div>
     <p class="refund">購買須知：本商品為數位內容，付款完成後即交付，恕不接受退款。完成付款即表示你已閱讀並同意此條款。</p>
@@ -379,7 +379,7 @@ footer{margin:24px 0 48px;padding:22px 24px;border:var(--line);border-radius:var
   el.textContent = days>1 ? ('優惠倒數 '+days+' 天') : (days===1 ? '優惠最後 1 天' : '優惠已結束');
 })();
 /* ── 金流串接：拿到付款連結後，把網址貼在下面的引號裡就好 ── */
-var PAY_URL = "https://buy.stripe.com/00waEX98Hb3Rguq1KRe7m00";
+var PAY_URL = "https://www.paypal.com/ncp/payment/UANHFXN94QR8N";
 
 (function(){
   var note=document.getElementById('buy-note');
